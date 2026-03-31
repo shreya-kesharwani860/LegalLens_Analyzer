@@ -438,7 +438,6 @@ function generateExtractiveAnswer(question, context) {
         }
       }
     }
-
     // Generic extractive scoring by term overlap with improved weighting
     const qTerms = q.split(/\s+/).filter(t => t.length > 2);
     const scored = sentences.map((s, idx) => {
@@ -469,7 +468,6 @@ function generateExtractiveAnswer(question, context) {
     if (scored.length === 0 || scored[0].score === 0) {
       return 'This information is not clearly available in the provided document.';
     }
-
     // Take the best matching sentence(s)
     const topSentences = scored.slice(0, 2).filter(item => item.score > 0);
     const answer = topSentences.map(item => item.s.trim()).join(' ');
