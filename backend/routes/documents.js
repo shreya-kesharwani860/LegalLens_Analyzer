@@ -16,14 +16,12 @@ const router = express.Router();
 // Simple in-memory cache for document summaries
 const summaryCache = new Map();
 const CACHE_TTL = 60 * 60 * 1000; // 1 hour cache TTL
-
 // Rate limiting
 const rateLimit = {
   windowMs: 60 * 60 * 1000, // 1 hour
   maxRequests: 10, // Max requests per hour per IP
   requestCounts: new Map(),
 };
-
 // Rate limiting middleware
 function checkRateLimit(ip) {
   const now = Date.now();
