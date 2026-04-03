@@ -655,7 +655,6 @@ const processUploadedFile = async (file, userId) => {
       error: error.message,
       processedAt: new Date().toISOString()
     };
-    
     // Update the file in the user's file list
     const userFiles = getUserFiles(userId);
     const fileIndex = userFiles.findIndex(f => f.id === fileId);
@@ -666,7 +665,6 @@ const processUploadedFile = async (file, userId) => {
     throw error;
   }
 };
-
 // Configure multer with memory storage and file size limits
 const memoryUpload = multer({
   storage: multer.memoryStorage(),
